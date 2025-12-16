@@ -1,0 +1,452 @@
+@use 'reset.scss';
+@use 'colors.scss' as colors;
+@use 'mixins.scss' as mixins;
+
+p {
+    font-size: 1.1em;
+
+    @include mixins.responsive(mobile) {
+        scale: 0.9;
+    }
+}
+
+.this {
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.5s;
+    color: black;
+    padding: 10px;
+
+
+    &:hover {
+        cursor: pointer;
+        scale: 1.02;
+        transition: 0.5s;
+        background-color: colors.$color-darkPink;
+        border-radius: 10px;
+        padding: 10px;
+    }
+}
+
+.button {
+    background-color: colors.$color-pink;
+    border: none;
+    padding: 10px;
+    font-weight: 500;
+    transition: 0.5s;
+
+    &:hover {
+        scale: 1.1;
+        transition: 0.5s;
+        cursor: pointer;
+    }
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8em;
+    font-weight: 500;
+
+    @include mixins.responsive(mobile) {
+        scale: 0.85;
+        text-align: center;
+        line-height: 1.4;
+    }
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6em;
+
+    @include mixins.responsive(mobile) {
+        scale: 0.85;
+        text-align: center;
+        line-height: 1.4;
+
+    }
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4em;
+
+    @include mixins.responsive(mobile) {
+        scale: 0.85;
+    }
+}
+
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 50px;
+    min-height: 100vh;
+}
+
+.nav {
+    background-color: colors.$color-pink;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    span {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding-left: 20px;
+
+        img {
+            padding-left: 30px;
+            height: 60px;
+
+            @include mixins.responsive(mobile) {
+                max-width: 45vw;
+                padding-left: 2vw;
+            }
+
+        }
+    }
+
+
+    nav {
+
+        @include mixins.responsive(800px) {
+            display: none;
+        }
+    }
+}
+
+nav {
+    padding-right: 30px;
+    display: flex;
+    flex-direction: row;
+    min-width: 35%;
+    gap: 20px;
+    justify-content: flex-end;
+
+    @include mixins.responsive(laptop) {
+        //min-width: 50%;
+    }
+
+    @include mixins.responsive(800px) {}
+
+}
+
+#dropbt {
+    visibility: hidden;
+
+    @include mixins.responsive(800px) {
+        visibility: visible;
+        padding-right: 20px;
+    }
+}
+
+section.menuVisible {
+    display: none;
+}
+
+#container.visible section.menuVisible {
+    display: flex;
+    overflow: hidden;
+    gap: 0;
+    flex-direction: column;
+    position: absolute;
+    background-color: white;
+    opacity: 0.95;
+    margin-top: 80px;
+    padding: 30px 0 0px 0;
+    width: 100%;
+    z-index: 1;
+    border-bottom: colors.$color-yellow solid 1px;
+
+    a {
+        padding-left: 50px;
+        padding-top: 20px;
+        padding-bottom: 20px;
+        padding-right: -50px;
+        width: 100%;
+        border-top: colors.$color-yellow solid 1px;
+
+    }
+}
+
+section {
+    width: 80%;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.heroSection {
+    //index
+    flex: 1;
+
+    article {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+        gap: 150px;
+
+        img {
+            width: 40%;
+            border: colors.$color-yellow solid 2px;
+
+            @include mixins.responsive(laptop) {
+                width: 50%;
+            }
+
+            @include mixins.responsive(tablet) {
+                width: 90%;
+            }
+        }
+
+        span {
+            width: 40%;
+
+            p {
+                width: 100%;
+                line-height: 2em;
+            }
+
+            @include mixins.responsive(tablet) {
+                width: 90%;
+            }
+        }
+
+        @include mixins.responsive(laptop) {
+            gap: 80px;
+        }
+
+        @include mixins.responsive(1000px) {
+            gap: 50px;
+        }
+
+        @include mixins.responsive(tablet) {
+            flex-direction: column;
+        }
+    }
+}
+
+.container>.contacts {
+    flex: 1;
+}
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    line-height: 1.2;
+
+    span {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+
+        a {
+            text-decoration: underline;
+        }
+
+        span {
+            display: flex;
+            flex-direction: row;
+            width: 80%;
+            align-items: center;
+            justify-content: space-evenly;
+
+
+            article {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 15px;
+
+            }
+
+            @include mixins.responsive(mobile) {
+                flex-direction: column;
+                gap: 30px;
+                justify-content: center;
+            }
+        }
+    }
+
+}
+
+.groups {
+
+    //joinUs
+    article {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 80%;
+        gap: 50px;
+
+        span {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            line-height: 1.2;
+
+            h3 {
+                padding-bottom: 10px;
+            }
+
+            @include mixins.responsive(660px) {
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        img {
+            width: 100%;
+        }
+
+        @include mixins.responsive(laptop) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @include mixins.responsive(660px) {
+            grid-template-columns: 1fr;
+            width: 70%;
+            justify-content: center;
+
+        }
+    }
+
+}
+
+.join {
+    //joinUs
+    width: 60%;
+    gap: 30px;
+    line-height: 1.3;
+
+    p {
+        text-align: center;
+    }
+}
+
+#ytEmbed {
+    //history
+    display: grid;
+    width: 90%;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    grid-template-columns: 1fr 1fr;
+
+    iframe {
+        max-width: 45vw;
+    }
+
+    @include mixins.responsive(laptop) {
+        gap: 30px;
+
+        iframe {
+            width: 400px;
+            height: auto;
+        }
+    }
+
+    @include mixins.responsive(850px) {
+        width: 100%;
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    @include mixins.responsive(mobile) {
+        iframe {
+            max-width: 90vw;
+            height: fit-content;
+            gap: 10px;
+        }
+    }
+}
+
+footer {
+    font-size: 0.9em;
+    width: 100%;
+    min-height: 100px;
+    background-color: colors.$color-pink;
+    display: grid;
+    grid-template-columns: 5fr 1fr;
+
+    .contacts {
+        padding: 30px;
+        display: flex;
+        align-items: baseline;
+        flex-direction: column;
+        gap: 30px;
+        width: 50%;
+
+        nav {
+            padding: 0;
+            justify-content: space-between;
+
+            @include mixins.responsive(mobile) {
+                flex-wrap: wrap;
+            }
+        }
+
+        .socials {
+            display: flex;
+            flex-direction: row;
+            width: min-content;
+            gap: 30px;
+            justify-content: space-between;
+            font-size: 2em;
+        }
+
+        @include mixins.responsive(900px) {
+            min-width: 70%;
+            width: auto;
+        }
+
+        @include mixins.responsive(tablet) {
+            align-items: center;
+
+        }
+
+        @include mixins.responsive(mobile) {
+            min-width: 70%;
+            width: auto;
+        }
+    }
+
+    article {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 100%;
+            max-width: 60vw;
+
+            @include mixins.responsive(laptop) {
+                width: 35vw;
+            }
+        }
+    }
+
+    @include mixins.responsive(tablet) {
+        line-height: 1.3;
+        grid-template-columns: 1fr;
+        align-items: center;
+    }
+
+}
